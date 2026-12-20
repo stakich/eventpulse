@@ -11,7 +11,18 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest>=9,<10",
+    "pytest-django>=4.14,<5",
     "ruff>=0.17,<0.18",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "-ra",
 ]
 
 [tool.ruff]
