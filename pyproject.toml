@@ -1,0 +1,36 @@
+[project]
+name = "eventpulse"
+version = "0.1.0"
+description = "Multi-tenant real-time product analytics platform."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "django-environ>=0.14,<0.15",
+    "psycopg[binary]>=3.3,<3.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17,<0.18",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+extend-exclude = ["**/migrations/*.py"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (unused imports, undefined names)
+    "I",   # isort (import ordering)
+    "B",   # flake8-bugbear (likely bugs)
+    "UP",  # pyupgrade (modern syntax for the target version)
+    "DJ",  # flake8-django (Django-specific pitfalls)
+    "SIM", # flake8-simplify
+    "RUF", # Ruff-specific rules
+]
+
+[tool.ruff.format]
+quote-style = "double"
