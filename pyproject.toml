@@ -42,6 +42,11 @@ select = [
     "SIM", # flake8-simplify
     "RUF", # Ruff-specific rules
 ]
+ignore = [
+    # Django declares configuration as class-level lists (REQUIRED_FIELDS,
+    # Meta.constraints, ...) that are read once and never mutated.
+    "RUF012",
+]
 
 [tool.ruff.format]
 quote-style = "double"

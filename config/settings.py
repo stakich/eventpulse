@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # Local apps
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -84,6 +86,13 @@ ASGI_APPLICATION = "config.asgi.application"
 DATABASES = {
     "default": env.db_url("DATABASE_URL"),
 }
+
+
+# Authentication
+# Must be set before the first migration. Changing it later requires a
+# complex manual data migration.
+
+AUTH_USER_MODEL = "accounts.User"
 
 
 # Password validation
