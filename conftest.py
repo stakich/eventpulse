@@ -18,3 +18,11 @@ def user(db):
     return User.objects.create_user(
         email="user@example.com", password="test-password-123"
     )
+
+
+@pytest.fixture
+def other_user(db):
+    """A second user, for tenant isolation tests."""
+    return User.objects.create_user(
+        email="other@example.com", password="test-password-123"
+    )
